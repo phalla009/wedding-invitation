@@ -16,6 +16,8 @@ const CONFIG = {
     ["០៥:០០ ល្ងាច", "ពិធីជប់លៀង"],
   ],
   photos: ["", "", "", ""], // e.g. "images/photo1.jpg"
+  // Opening trailer: put your photos in images/ with these names
+  trailer: [1, 2, 3, 4, 5, 6].map((n) => `images/trailer${n}.jpg`),
   qrImage: "images/qr.png",
   mapImage: "images/map.svg", // e.g. "images/map.jpg"
   music: "music/song.mp3", // e.g. "music/song.mp3" (empty = built-in chime)
@@ -111,6 +113,38 @@ function setMusic(on) {
 }
 $("music").onclick = () => setMusic(!playing);
 
+// Opening trailer, full screen
+const film = document.createElement("div");
+film.className = "trailer";
+const captions = [
+  "រឿងស្នេហាមួយ…",
+  "ជួបគ្នា",
+  "ស្រឡាញ់គ្នា",
+  "សន្យាជាមួយគ្នា",
+  `${CONFIG.groom} & ${CONFIG.bride}`,
+  CONFIG.dateText,
+];
+CONFIG.trailer.forEach((src, i) => {
+  const shot = document.createElement("figure"),
+    img = document.createElement("img"),
+    text = document.createElement("figcaption");
+  // Until a photo is added, show the couple picture
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = "images/couple.jpg";
+  };
+  img.src = src;
+  img.alt = "";
+  text.textContent = captions[i] || "";
+  shot.style.setProperty("--at", 3 + i * 2.4 + "s");
+  shot.append(img, text);
+  film.append(shot);
+});
+$("cover").append(film);
+// The cover stays until the last shot has played
+const filmEnd = 3 + CONFIG.trailer.length * 2.4 + 0.6;
+$("cover").style.setProperty("--end", filmEnd + "s");
+
 // Cover
 document.body.classList.add("locked");
 $("open").onclick = () => {
@@ -149,7 +183,7 @@ if ("IntersectionObserver" in window)
   items.forEach((el) => el.classList.add("wait"));
 const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("open").addEventListener("click", () =>
-  setTimeout(startReveal, quiet ? 0 : 3400),
+  setTimeout(startReveal, quiet ? 0 : filmEnd * 1000),
 );
 $("cover").addEventListener("click", () => {
   if ($("cover").classList.contains("done")) startReveal();
