@@ -5,7 +5,7 @@ const CONFIG = {
   groomParents: "លោក XXX XXXXX\nលោកស្រី XXX XXXXX",
   brideParents: "លោក XXX XXXXX\nលោកស្រី XXX XXXXX",
   date: "2027-02-20T07:00:00+07:00", // +07:00 = Bangkok / Phnom Penh time
-  dateText: "ថ្ងៃសៅរ៍ ទី២០ ខែកុម្ភៈ ឆ្នាំ២០២៧",
+  dateText: "ថ្ងៃសៅរ៍ ទី៣០ ខែកុម្ភៈ ឆ្នាំ២០២៧",
   venue: "គេហដ្ឋានខាងស្រី",
   address: "សូមបញ្ចូលអាសយដ្ឋាននៅទីនេះ",
   schedule: [
