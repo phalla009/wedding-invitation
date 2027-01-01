@@ -16,6 +16,8 @@ const CONFIG = {
     ["០៥:០០ ល្ងាច", "ពិធីជប់លៀង"],
   ],
   photos: ["", "", "", ""], // e.g. "images/photo1.jpg"
+  // Opening trailer: put your photos in images/ with these names
+  trailer: [1, 2, 3, 4, 5, 6].map((n) => `images/trailer${n}.jpg`),
   qrImage: "images/qr.png",
   mapImage: "images/map.svg", // e.g. "images/map.jpg"
   music: "music/song.mp3", // e.g. "music/song.mp3" (empty = built-in chime)
@@ -111,6 +113,73 @@ function setMusic(on) {
 }
 $("music").onclick = () => setMusic(!playing);
 
+// Opening trailer, full screen
+const film = document.createElement("div");
+film.className = "trailer";
+const captions = [
+  "រឿងស្នេហាមួយ…",
+  "ជួបគ្នា",
+  "ស្រឡាញ់គ្នា",
+  "សន្យាជាមួយគ្នា",
+  `${CONFIG.groom} & ${CONFIG.bride}`,
+  CONFIG.dateText,
+];
+CONFIG.trailer.forEach((src, i) => {
+  const shot = document.createElement("figure"),
+    img = document.createElement("img"),
+    text = document.createElement("figcaption");
+  // Until a photo is added, show the couple picture
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = "images/couple.jpg";
+  };
+  img.src = src;
+  img.alt = "";
+  text.textContent = captions[i] || "";
+  shot.style.setProperty("--at", 3.6 + i * 2.4 + "s");
+  shot.append(img, text);
+  film.append(shot);
+});
+$("cover").append(film);
+// The cover stays until the last shot has played
+const filmEnd = 3 + CONFIG.trailer.length * 2.4 + 1.2;
+$("cover").style.setProperty("--end", filmEnd + "s");
+
+// Door opening effects: light rays, glowing seam, shockwave and a burst of sparks
+const add = (parent, cls) => {
+  const el = document.createElement("i");
+  el.className = cls;
+  el.setAttribute("aria-hidden", "true");
+  parent.append(el);
+  return el;
+};
+add(document.querySelector(".stage"), "rays");
+["seam", "ring", "ring two", "flare"].forEach((c) => add($("cover"), c));
+for (let i = 0; i < 60; i++) {
+  const p = add($("cover"), "burst"),
+    angle = Math.random() * Math.PI * 2,
+    far = 25 + Math.random() * 55;
+  p.style.setProperty("--x", Math.cos(angle) * far + "vmax");
+  p.style.setProperty("--y", Math.sin(angle) * far + "vmax");
+  p.style.setProperty("--d", 0.85 + Math.random() * 0.5 + "s");
+}
+
+// The circle scene tears into a top and a bottom half, revealing the trailer
+const scene = document.querySelector(".stage");
+const edge = Array.from(
+  { length: 21 },
+  (_, i) => `${i * 5}% ${i % 2 ? 51.5 : 48.5}%`,
+);
+[
+  ["top", ["0 0", "100% 0", ...[...edge].reverse()]],
+  ["bottom", [...edge, "100% 100%", "0 100%"]],
+].forEach(([side, points]) => {
+  const half = scene.cloneNode(true);
+  half.classList.add("half", side);
+  half.style.clipPath = `polygon(${points.join(",")})`;
+  $("cover").append(half);
+});
+
 // Cover
 document.body.classList.add("locked");
 $("open").onclick = () => {
@@ -149,7 +218,7 @@ if ("IntersectionObserver" in window)
   items.forEach((el) => el.classList.add("wait"));
 const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("open").addEventListener("click", () =>
-  setTimeout(startReveal, quiet ? 0 : 3400),
+  setTimeout(startReveal, quiet ? 0 : filmEnd * 1000),
 );
 $("cover").addEventListener("click", () => {
   if ($("cover").classList.contains("done")) startReveal();
