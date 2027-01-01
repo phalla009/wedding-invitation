@@ -4,16 +4,27 @@ const CONFIG = {
   bride: "ពុទ្រា",
   groomParents: "លោក XXX XXXXX\nលោកស្រី XXX XXXXX",
   brideParents: "លោក XXX XXXXX\nលោកស្រី XXX XXXXX",
-  date: "2027-02-20T07:00:00+07:00", // +07:00 = Bangkok / Phnom Penh time
-  dateText: "ថ្ងៃសៅរ៍ ទី៣០ ខែកុម្ភៈ ឆ្នាំ២០២៧",
+  date: "2027-01-03T17:00:00+07:00", // +07:00 = Bangkok / Phnom Penh time
+  dateText: "ថ្ងៃអាទិត្យ ទី៣ ខែមករា ឆ្នាំ២០២៧\nម៉ោង ៥:០០ ល្ងាច",
   venue: "គេហដ្ឋានខាងស្រី",
   address: "សូមបញ្ចូលអាសយដ្ឋាននៅទីនេះ",
-  schedule: [
-    ["០៧:០០ ព្រឹក", "ពិធីហែជំនូន"],
-    ["០៨:៣០ ព្រឹក", "ពិធីកាត់សក់"],
-    ["១០:០០ ព្រឹក", "ពិធីសំពះផ្ទឹម ចងដៃ"],
-    ["១១:៣០ ព្រឹក", "ពិសាភោជនាហារថ្ងៃត្រង់"],
-    ["០៥:០០ ល្ងាច", "ពិធីជប់លៀង"],
+  // Each line: [time, event, icon name]
+  day1: [
+    ["ម៉ោង ២:០០ រសៀល", "ពិធីកាត់ផ្កាស្លា", "flower"],
+    ["ម៉ោង ៣:០០ រសៀល", "ពិធីសែនក្រុងពាលី", "shrine"],
+    ["ម៉ោង ៤:០០ រសៀល", "ពិធីសូត្រមន្តចម្រើនព្រះបរិត្ត", "monk"],
+    ["ម៉ោង ៥:០០ ល្ងាច", "ពិធីកាត់ខាន់ស្លា", "bowl"],
+    ["ម៉ោង ៦:០០ ល្ងាច", "ពិធីអាហារពេលល្ងាច", "meal"],
+    ["ម៉ោង ៧:០០ យប់", "ពិធីបុកល័ក្ខ", "cone"],
+  ],
+  day2: [
+    ["ម៉ោង ៦:៣០ ព្រឹក", "ជួបជុំភ្ញៀវកិត្តិយស", "people"],
+    ["ម៉ោង ៧:០០ ព្រឹក", "ពិធីហែជំនូន កំណត់", "gifts"],
+    ["ម៉ោង ៧:៣០ ព្រឹក", "ពិធីរៀបរាប់ផ្លែឈើ ពិសាស្លា, បំពាក់ចិញ្ចៀន", "basket"],
+    ["ម៉ោង ៩:០០ ព្រឹក", "ពិធីកាត់សក់បង្កក់សិរី កូនប្រុស-កូនស្រី", "scissors"],
+    ["ម៉ោង ១០:១៥ ព្រឹក", "ពិធីសំពះផ្ទឹម និងចងដៃ", "couple"],
+    ["ម៉ោង ១១:១៥ ព្រឹក", "ពិធីពិសាភោជនាហារថ្ងៃត្រង់", "meal"],
+    ["ម៉ោង ៥:០០ ល្ងាច", "ពិធីពិសាភោជនាហារពេលល្ងាច", "glasses"],
   ],
   photos: ["", "", "", ""], // e.g. "images/photo1.jpg"
   // Opening trailer: put your photos in images/ with these names
@@ -22,7 +33,7 @@ const CONFIG = {
   mapImage: "images/map.svg", // e.g. "images/map.jpg"
   music: "music/song.mp3", // e.g. "music/song.mp3" (empty = built-in chime)
   rsvpUrl:
-    "https://script.google.com/macros/s/AKfycbzhSSnuUYMnlpX7ZlPLqIlu9n7aA2YGCVnmctw6XvW0QZQ-tDExbUTRY4-cJ2hym9g/exec", // form endpoint, e.g. from Formspree (empty = preview only)
+    "", // form endpoint, e.g. from Formspree (empty = preview only)
 };
 // ==========================================
 
@@ -36,27 +47,50 @@ document.title = `មង្គលការ ${CONFIG.groom} & ${CONFIG.bride}`;
 const to = new URLSearchParams(location.search).get("to");
 if (to) $("guest").textContent = to;
 
-// Programme icons, in the same order as CONFIG.schedule
-const ICONS = [
-  '<path d="M3 14h18M5 14a7 5 0 0 0 14 0M12 19v2M8 21h8"/><circle cx="8" cy="11" r="2.5"/><circle cx="16" cy="11" r="2.5"/><circle cx="12" cy="7" r="2.5"/>', // offering tray
-  '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/>', // scissors
-  '<ellipse cx="12" cy="10" rx="8" ry="5"/><ellipse cx="12" cy="10" rx="8" ry="2"/><path d="M12 15l-3 6M12 15l3 6"/>', // blessing thread
-  '<path d="M3 12h18a9 8 0 0 1-18 0ZM9 8q-2-2 0-5M15 8q-2-2 0-5"/>', // rice bowl
-  '<path d="M3 4h7l-1 6a2.5 2.5 0 0 1-5 0ZM6.5 13v7M4 20h5M14 4h7l-1 6a2.5 2.5 0 0 1-5 0ZM17.5 13v7M15 20h5"/>', // glasses
-];
+// Programme icons
+const ICONS = {
+  flower: '<circle cx="32" cy="16" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="32" cy="16" r="1" fill="#fffaf0"/><circle cx="25" cy="22" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="25" cy="22" r="1" fill="#fffaf0"/><circle cx="32" cy="22" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="32" cy="22" r="1" fill="#fffaf0"/><circle cx="39" cy="22" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="39" cy="22" r="1" fill="#fffaf0"/><circle cx="19" cy="29" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="19" cy="29" r="1" fill="#fffaf0"/><circle cx="25.5" cy="29" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="25.5" cy="29" r="1" fill="#fffaf0"/><circle cx="32" cy="29" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="32" cy="29" r="1" fill="#fffaf0"/><circle cx="38.5" cy="29" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="38.5" cy="29" r="1" fill="#fffaf0"/><circle cx="45" cy="29" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="45" cy="29" r="1" fill="#fffaf0"/><circle cx="14" cy="36" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="14" cy="36" r="1" fill="#fffaf0"/><circle cx="20" cy="36" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="20" cy="36" r="1" fill="#fffaf0"/><circle cx="26" cy="36" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="26" cy="36" r="1" fill="#fffaf0"/><circle cx="32" cy="36" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="32" cy="36" r="1" fill="#fffaf0"/><circle cx="38" cy="36" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="38" cy="36" r="1" fill="#fffaf0"/><circle cx="44" cy="36" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="44" cy="36" r="1" fill="#fffaf0"/><circle cx="50" cy="36" r="3.6" stroke="#fffaf0" stroke-width="1"/><circle cx="50" cy="36" r="1" fill="#fffaf0"/><path d="M10 43q-3 -7 -9 -8q1 8 9 8Z"/><path d="M15 42q0 -8 -6 -11q-2 8 6 11Z"/><path d="M54 43q3 -7 9 -8q-1 8 -9 8Z"/><path d="M49 42q0 -8 6 -11q2 8 -6 11Z"/><circle cx="32" cy="10" r="2.2"/><path d="M31 4h2v5h-2Z"/><path d="M4 41h56q-3 7-12 7H16Q7 48 4 41Z"/><path d="M22 49h20l4 6H18Z"/><path d="M11 44.5h42" fill="none" stroke="#fffaf0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  shrine: '<path d="M6 56 40 26M18 58 52 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 52.5l11 2M15 48l11 2.5M20 43.5l11 2.5M25 39l11 2.5M30 34.5l11 2.5M35 30l11 2.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 55V45M22 43V33M36 31V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 45 37 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 28v30M40 26v32M6 58h52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 28V6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 15q10-8 20 0l-1 3H37Z"/><path d="M40 9q6-6 12 0Z"/><circle cx="46" cy="4" r="2"/><path d="M39 19v3M43 19v3M49 19v3M53 19v3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  monk: '<circle cx="32" cy="15" r="11"/><circle cx="20.5" cy="16" r="2.5"/><circle cx="43.5" cy="16" r="2.5"/><path d="M26.5 15q2-2 4 0M33.5 15q2-2 4 0M29 20.5q3 2.5 6 0" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 47q-1-19 10-20l4 3 4-3q11 1 10 20Z"/><path d="M22 31 40 47" fill="none" stroke="#fffaf0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 45q4 0 8-4" fill="none" stroke="#fffaf0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 53q4-9 15-7l9 3 9-3q11-2 15 7-5 4-24 4T8 53Z"/><path d="M21 52q11-5 22 0" fill="none" stroke="#fffaf0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 58h40v3H12Z"/>',
+  bowl: '<circle cx="32" cy="6" r="2.5"/><path d="M30 8h4l2 6h-8Z"/><path d="M12 29q1-16 20-16t20 16Z"/><path d="M9 30h46v3H9Z"/><path d="M12 34h40q-2 15-20 16Q14 49 12 34Z"/><path d="M25 50h14l2 5H23Z"/><path d="M17 56h30l3 5H14Z"/><path fill="#fffaf0" d="M26 16.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M32 16.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M38 16.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M19 21.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M25.5 21.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M32 21.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M38.5 21.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M45 21.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M19 36.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M25.5 36.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M32 36.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M38.5 36.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M45 36.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M25.5 41.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M32 41.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/><path fill="#fffaf0" d="M38.5 41.8l2.2 2.2-2.2 2.2-2.2-2.2Z"/>',
+  meal: '<circle cx="32" cy="33" r="18"/><circle cx="32" cy="33" r="12.5" fill="none" stroke="#fffaf0" stroke-width="1.8"/><path d="M4 10v13q0 4 4 4t4-4V10M8 10v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 27v28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 9q-7 4-7 22h3v25h4Z"/>',
+  cone: '<circle cx="32" cy="4" r="2.5"/><path d="M32 6 9 40M32 6l23 34M32 6 20 40M32 6l12 34M32 6v34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.500 18.500h17M17 28h30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 39h52v4H6Z"/><path d="M11 44h42q-6 11-21 11T11 44Z"/><path d="M19 47.500h26" fill="none" stroke="#fffaf0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 56h24l3 5H17Z"/>',
+  people: '<g transform="translate(13 36) scale(0.8)"><circle cx="0" cy="-13" r="8" stroke="#fffaf0" stroke-width="1.5"/><path d="M-14 17q0-21 9-21l5 3 5-3q9 0 9 21Z" stroke="#fffaf0" stroke-width="1.5"/><path d="M-5-4 0 8 5-4 0-1Z" fill="#fffaf0"/><path d="M-1.500 0h3L2.500 9 0 12-2.500 9Z"/></g><g transform="translate(51 36) scale(0.8)"><circle cx="0" cy="-13" r="8" stroke="#fffaf0" stroke-width="1.5"/><path d="M-14 17q0-21 9-21l5 3 5-3q9 0 9 21Z" stroke="#fffaf0" stroke-width="1.5"/><path d="M-5-4 0 8 5-4 0-1Z" fill="#fffaf0"/><path d="M-1.500 0h3L2.500 9 0 12-2.500 9Z"/></g><g transform="translate(32 38) scale(1.12)"><circle cx="0" cy="-13" r="8" stroke="#fffaf0" stroke-width="1.5"/><path d="M-14 17q0-21 9-21l5 3 5-3q9 0 9 21Z" stroke="#fffaf0" stroke-width="1.5"/><path d="M-5-4 0 8 5-4 0-1Z" fill="#fffaf0"/><path d="M-1.500 0h3L2.500 9 0 12-2.500 9Z"/></g>',
+  gifts: '<circle cx="8" cy="19" r="2"/><path d="M2 28q0-7 6-7t6 7Z"/><path d="M1 29h14v2h-14Z"/><path d="M2 32h12q0 9-6 10-6-1-6-10Z"/><path d="M5 42h6l3 6h-12Z"/><path d="M4 36h8" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.5" cy="34" r="3"/><circle cx="26.5" cy="34" r="3"/><circle cx="23.5" cy="30" r="3"/><path d="M16.5 37h14q-2 6-7 6t-7-6Z"/><path d="M20.5 43h6l2 5h-10Z"/><circle cx="37.5" cy="34" r="3"/><circle cx="43.5" cy="34" r="3"/><circle cx="40.5" cy="30" r="3"/><path d="M33.5 37h14q-2 6-7 6t-7-6Z"/><path d="M37.5 43h6l2 5h-10Z"/><circle cx="56" cy="19" r="2"/><path d="M50 28q0-7 6-7t6 7Z"/><path d="M49 29h14v2h-14Z"/><path d="M50 32h12q0 9-6 10-6-1-6-10Z"/><path d="M53 42h6l3 6h-12Z"/><path d="M52 36h8" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.500 47V20M48.500 47V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.500 20l7 3-7 3ZM48.500 20l-7 3 7 3Z"/><path d="M2 49h60v3H2Z"/>',
+  basket: '<path d="M11 34Q10 6 32 6t21 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="29" r="7" stroke="#fffaf0" stroke-width="1.4"/><circle cx="45" cy="29" r="7" stroke="#fffaf0" stroke-width="1.4"/><circle cx="32" cy="27" r="8" stroke="#fffaf0" stroke-width="1.4"/><circle cx="26" cy="21" r="6.5" stroke="#fffaf0" stroke-width="1.4"/><circle cx="39" cy="20" r="6.5" stroke="#fffaf0" stroke-width="1.4"/><path d="M30 18q-9-1-10-9 9 0 10 9ZM34 17q1-9 11-9-1 9-11 9Z"/><path d="M13 11q-8-6-9 1t9 1q-1 10 3 9t-1-9q10 2 7-3t-9 1Z"/><path d="M8 34h48v5H8Z"/><path d="M11 40h42l-6 20H17Z"/><path d="M14 46h36M16 53h32M23 41l2 18M32 41v18M41 41l-2 18" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  scissors: '<g transform="rotate(42 32 32)"><path d="M4 22h56v8H4Z"/><path d="M6 30v10M10 30v10M14 30v10M18 30v10M22 30v10M26 30v10M30 30v10M34 30v10M38 30v10M42 30v10M46 30v10M50 30v10M54 30v10M58 30v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g stroke="#fffaf0" stroke-width=".800"><circle cx="13" cy="49" r="6.5" fill="none" stroke="currentColor" stroke-width="3.600"/><circle cx="29" cy="56" r="6.5" fill="none" stroke="currentColor" stroke-width="3.600"/><path d="M17 43 55 9q2 8-6 14L22 47Z"/><path d="M27 50 40 14q6 3 4 12L33 52Z"/><circle cx="33" cy="34" r="2" fill="#fffaf0"/></g>',
+  couple: '<circle cx="20" cy="14" r="7.5"/><path d="M12 13q0-10 10-9 8 1 7 8-9 0-12-4-1 4-5 5Z"/><circle cx="44" cy="15" r="7.5"/><circle cx="50" cy="9" r="4.5"/><path d="M36 14q1-10 9-9t8 11q-6-1-9-6-3 4-8 4Z"/><path d="M7 42q0-19 12-19 8 0 13 13l-4 6Z"/><path d="M57 42q0-19-12-19-8 0-13 13l4 6Z"/><path d="M20 28l10 10M44 28l-10 10" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 39l4-4 4 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 43h54l3 7H2Z"/><path d="M8 46.500h48" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 51h4v7H9ZM51 51h4v7h-4Z"/><circle cx="23" cy="42" r="3"/><circle cx="41" cy="42" r="3"/><path d="M28 43q4-7 8 0Z"/>',
+  glasses: '<g transform="rotate(-18 19 34)"><path d="M10 13h18q1 20-9 21-10-1-9-21ZM19 34v19M11 55h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 22h15q-1 10-7.500 10T11.5 22Z"/></g><g transform="rotate(18 45 34)"><path d="M36 13h18q1 20-9 21-10-1-9-21ZM45 34v19M37 55h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.5 22h15q-1 10-7.500 10T37.5 22Z"/></g><path d="M32 3v7M24 5l3 6M40 5l-3 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+};
 
 // Schedule
-CONFIG.schedule.forEach(([time, what]) => {
-  const li = document.createElement("li"),
-    b = document.createElement("b");
-  b.textContent = time;
-  li.append(b, what);
-  li.insertAdjacentHTML(
-    "afterbegin",
-    `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[$("schedule").children.length] || ICONS[0]}</svg>`,
-  );
-  $("schedule").append(li);
-});
+const khmerNum = (n) => String(n).replace(/\d/g, (x) => "០១២៣៤៥៦៧៨៩"[x]);
+for (const day of ["day1", "day2"])
+  CONFIG[day].forEach(([time, what, icon]) => {
+    const li = document.createElement("li"),
+      b = document.createElement("b");
+    b.textContent = time;
+    li.append(b, what);
+    li.insertAdjacentHTML(
+      "afterbegin",
+      `<svg class="icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">${ICONS[icon]}</svg>`,
+    );
+    $(day).append(li);
+  });
+
+// Wedding month calendar (January 2027 starts on a Friday)
+["ច", "អ", "ព", "ព្រ", "សុ", "ស", "អា"].forEach((d) =>
+  $("month").insertAdjacentHTML("beforeend", `<b>${d}</b>`),
+);
+[28, 29, 30, 31, ...Array.from({ length: 31 }, (_, i) => i + 1)].forEach(
+  (n, i) => {
+    const cls = i < 4 ? "other" : n === 3 ? "wed" : "";
+    $("month").insertAdjacentHTML(
+      "beforeend",
+      `<span class="${cls}">${khmerNum(n)}</span>`,
+    );
+  },
+);
 
 // Map and calendar links
 const enc = encodeURIComponent;

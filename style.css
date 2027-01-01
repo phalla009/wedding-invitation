@@ -120,7 +120,7 @@ h2.script::after{content:none}
 .hero::after{content:"❖ ❖ ❖";display:block;margin-top:18px;color:var(--gold);letter-spacing:6px}
 .hero h2.script{font-size:34px;line-height:2;margin:10px 0;padding:6px 0;border-block:1px solid #b08a3e88}
 .hero h2.script::after{content:none}
-.hero .date{display:inline-block;padding:8px 18px;border-radius:40px;background:var(--main);color:#fbeccb;font-size:18px}
+.hero .date{display:inline-block;padding:8px 18px;border-radius:12px;background:var(--main);color:#fbeccb;font-size:18px}
 
 /* Round pop-up menu */
 #menu{bottom:calc(14px + env(safe-area-inset-bottom));width:auto;max-width:none;flex-direction:column-reverse;align-items:center;gap:10px;background:none;border:0;padding:0}
@@ -250,10 +250,10 @@ h2.script::after{content:none}
 #petals span:not(.spark){width:19px;height:19px;border-radius:0;opacity:.95;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%274.6%27%20ry%3D%277.6%27%20fill%3D%27%23fffef8%27%20stroke%3D%27%23b9953f%27%20stroke-width%3D%27.9%27%20transform%3D%27rotate%280%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%274.6%27%20ry%3D%277.6%27%20fill%3D%27%23fffef8%27%20stroke%3D%27%23b9953f%27%20stroke-width%3D%27.9%27%20transform%3D%27rotate%2872%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%274.6%27%20ry%3D%277.6%27%20fill%3D%27%23fffef8%27%20stroke%3D%27%23b9953f%27%20stroke-width%3D%27.9%27%20transform%3D%27rotate%28144%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%274.6%27%20ry%3D%277.6%27%20fill%3D%27%23fffef8%27%20stroke%3D%27%23b9953f%27%20stroke-width%3D%27.9%27%20transform%3D%27rotate%28216%2016%2016%29%27/%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%278%27%20rx%3D%274.6%27%20ry%3D%277.6%27%20fill%3D%27%23fffef8%27%20stroke%3D%27%23b9953f%27%20stroke-width%3D%27.9%27%20transform%3D%27rotate%28288%2016%2016%29%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%273.2%27%20fill%3D%27%23f2c14e%27/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px #6b451f66)}
 
 /* Programme icons */
-#schedule{margin-left:22px}
-#schedule li{padding:0 0 26px 34px;min-height:64px}
-#schedule li::before{content:none}
-#schedule .icon{position:absolute;left:-22px;top:0;width:42px;height:42px;padding:8px;border-radius:50%;background:var(--main);border:2px solid #e6c57e;color:#fbeccb}
+.schedule{margin-left:22px}
+.schedule li{padding:0 0 26px 34px;min-height:64px}
+.schedule li::before{content:none}
+.schedule .icon{position:absolute;left:-22px;top:0;width:42px;height:42px;padding:8px;border-radius:50%;background:var(--main);border:2px solid #e6c57e;color:#fbeccb}
 
 /* Guest name plate on the cover */
 .guest{position:relative;margin:18px 0 0;color:#76561c;font-size:15px;line-height:2}
@@ -399,3 +399,26 @@ main{padding-bottom:60px}
 #menu [data-go]{background:var(--main);color:#fff;border:1px solid var(--main);border-radius:40px;font:600 13px 'Kantumruy Pro',serif}
 /* music button sits at the top right */
 #music{top:calc(12px + env(safe-area-inset-top));bottom:auto;right:12px;left:auto}
+
+/* two-day programme, month calendar, dress code cards */
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 18px;line-height:34px;text-align:center}
+.month b{color:var(--gold)}
+.month .other{opacity:.4}
+.month .wed{background:var(--main);color:#fbeccb;border-radius:50%}
+.colors{flex-direction:column;gap:12px;font-size:16px;text-align:left}
+.colors>div{display:flex;align-items:center;gap:16px;padding:14px;background:var(--card);border:1px solid #b08a3e66;border-radius:14px}
+.colors i{width:28px;height:72px;margin:0;border-radius:14px 14px 4px 4px;flex:none}
+.colors b{display:block;color:var(--main)}
+
+/* programme and dress code: matching cream panels */
+section.soft{padding:40px 16px}
+.soft h2{font-family:'Moul','Moulpali',serif;color:#8a6a2f}
+.soft h2::after{content:none}
+.label{letter-spacing:1px;color:#76561c}
+.schedule{margin:18px 0 26px 56px;border-left-width:1px}
+.schedule li{padding:0 0 24px 20px;min-height:76px}
+.schedule li::before{content:"";left:-6px;top:10px;width:11px;height:11px;background:#a07a34}
+.schedule b{color:#8a6a2f;font-weight:400}
+.schedule .icon{left:-62px;top:2px;width:46px;height:46px;padding:0;border:0;border-radius:0;background:none;color:#a07a34}
+.colors>div{background:#fffaf0;box-shadow:0 3px 10px #4a2c0a14}
+.colors b{color:#8a6a2f;font-weight:400}
