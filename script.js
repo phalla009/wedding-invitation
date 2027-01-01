@@ -23,11 +23,6 @@ const CONFIG = {
 // ==========================================
 
 const $ = id => document.getElementById(id);
-const store = {
-  get() { try { return JSON.parse(localStorage.getItem("wishes")) || []; } catch { return []; } },
-  set(v) { try { localStorage.setItem("wishes", JSON.stringify(v)); } catch {} }
-};
-
 document.querySelectorAll("[data-c]").forEach(el => el.textContent = CONFIG[el.dataset.c]);
 document.title = `មង្គលការ ${CONFIG.groom} & ${CONFIG.bride}`;
 
@@ -193,21 +188,13 @@ if (CONFIG.qrImage) {
 }
 
 // RSVP
-function showWishes() {
-  $("wishes").replaceChildren(...store.get().map(w => {
-    const li = document.createElement("li"), b = document.createElement("strong");
-    b.textContent = w.name + ": ";
-    li.append(b, w.wish);
-    return li;
-  }));
-}
-showWishes();
+// Remove replies saved on this device by earlier versions
+try { localStorage.removeItem("wishes"); } catch {}
 
 $("rsvp").onsubmit = async e => {
   e.preventDefault();
   const form = e.target, data = new FormData(form);
   data.append("guest", to || "");
-  const entry = { name: data.get("name"), wish: data.get("wish") || data.get("attend") };
   if (CONFIG.rsvpUrl) {
     $("status").textContent = "កំពុងផ្ញើ…";
     try {
@@ -219,10 +206,8 @@ $("rsvp").onsubmit = async e => {
       return;
     }
   } else {
-    $("status").textContent = "សាកល្បងប៉ុណ្ណោះ៖ រក្សាទុកក្នុងឧបករណ៍នេះ មិនទាន់ផ្ញើទៅម្ចាស់ការទេ។";
+    $("status").textContent = "សាកល្បងប៉ុណ្ណោះ៖ មិនទាន់ផ្ញើទៅម្ចាស់ការទេ។";
   }
-  store.set([entry, ...store.get()].slice(0, 20));
-  showWishes();
   form.reset();
 };
 
