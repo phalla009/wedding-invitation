@@ -1,253 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="km">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>លិខិតអញ្ជើញមង្គលការ</title>
-    <meta
-      name="claude:search"
-      content="A mobile wedding invitation website in Khmer with sample details. Guests open a cover, see a countdown, schedule, venue map link, photo gallery and gift section, and fill in an RSVP form. Rough sandstone textures, a photo of Angkor Wat, maroon and gold, with falling petals."
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Moulpali&display=swap"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div id="cover">
-      <div class="stage" aria-hidden="true">
-        <div class="welcome">
-          <b>❖</b>
-          <strong>សិរីសួស្ដី</strong>
-          <span
-            ><span data-c="groom">សុខា</span> &amp;
-            <span data-c="bride">ស្រីនាង</span></span
-          >
-        </div>
-      </div>
-      <div class="door left" aria-hidden="true"></div>
-      <div class="door right" aria-hidden="true"></div>
-      <div class="frame">
-        <p class="eyebrow">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
-        <h1 class="script">
-          <span data-c="groom">សុខា</span><i>&amp;</i
-          ><span data-c="bride">ស្រីនាង</span>
-        </h1>
-        <p data-c="dateText">ថ្ងៃសៅរ៍ ទី២០ ខែកុម្ភៈ ឆ្នាំ២០២៧</p>
-        <p class="guest">
-          សូមគោរពអញ្ជើញ<br /><strong id="guest">ភ្ញៀវកិត្តិយស</strong>
-        </p>
-        <button class="btn" id="open">បើកសំបុត្រអញ្ជើញ</button>
-      </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>លិខិតអញ្ជើញមង្គលការ</title>
+<meta name="claude:search" content="A mobile wedding invitation website in Khmer with sample details. Guests open a cover, see a countdown, schedule, venue map link, photo gallery and gift section, and fill in an RSVP form. Rough sandstone textures, a photo of Angkor Wat, maroon and gold, with falling petals.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Moulpali&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="cover">
+  <div class="stage" aria-hidden="true">
+    <div class="welcome">
+      <b>❖</b>
+      <strong>សិរីសួស្ដី</strong>
+      <span><span data-c="groom">សុខា</span> &amp; <span data-c="bride">ស្រីនាង</span></span>
     </div>
+  </div>
+  <div class="door left" aria-hidden="true"></div>
+  <div class="door right" aria-hidden="true"></div>
+  <div class="frame">
+    <p class="eyebrow">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
+    <h1 class="script"><span data-c="groom">សុខា</span><i>&amp;</i><span data-c="bride">ស្រីនាង</span></h1>
+    <p data-c="dateText">ថ្ងៃសៅរ៍ ទី២០ ខែកុម្ភៈ ឆ្នាំ២០២៧</p>
+    <p class="guest">សូមគោរពអញ្ជើញ<br><strong id="guest">ភ្ញៀវកិត្តិយស</strong></p>
+    <button class="btn" id="open">បើកសំបុត្រអញ្ជើញ</button>
+    <p class="sample">ឈ្មោះ និងព័ត៌មានគំរូ</p>
+  </div>
+</div>
 
-    <div id="petals" aria-hidden="true"></div>
-    <button id="music" aria-label="បើក ឬបិទតន្ត្រី" aria-pressed="false">
-      ♪
-    </button>
+<div id="petals" aria-hidden="true"></div>
+<button id="music" aria-label="បើក ឬបិទតន្ត្រី" aria-pressed="false">♪</button>
 
-    <main>
-      <header class="hero reveal" id="top">
-        <h1 class="wedding-title">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1>
-        <div class="couple">
-          <img
-            src="images/couple.jpg"
-            width="768"
-            height="1064"
-            alt="គូស្នេហ៍ក្នុងសម្លៀកបំពាក់ប្រពៃណីខ្មែរ"
-          />
-        </div>
-        <p class="eyebrow">មាតាបិតាទាំងសងខាង</p>
-        <h2 class="script">
-          <span data-c="groom">សុខា</span> &amp;
-          <span data-c="bride">ស្រីនាង</span>
-        </h2>
-        <p>
-          មានកិត្តិយសសូមគោរពអញ្ជើញលោកអ្នក<br />ចូលរួមជាអធិបតី
-          និងជាភ្ញៀវកិត្តិយស<br />ក្នុងពិធីមង្គលការកូនប្រុសស្រីរបស់យើងខ្ញុំ
-        </p>
-        <p class="date" data-c="dateText">ថ្ងៃសៅរ៍ ទី២០ ខែកុម្ភៈ ឆ្នាំ២០២៧</p>
-      </header>
+<main>
+  <header class="hero reveal" id="top">
+    <h1 class="wedding-title">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1>
+    <div class="couple"><img src="images/couple.jpg" width="768" height="1064" alt="គូស្នេហ៍ក្នុងសម្លៀកបំពាក់ប្រពៃណីខ្មែរ"></div>
+    <p class="eyebrow">មាតាបិតាទាំងសងខាង</p>
+    <h2 class="script"><span data-c="groom">សុខា</span> &amp; <span data-c="bride">ស្រីនាង</span></h2>
+    <p>មានកិត្តិយសសូមគោរពអញ្ជើញលោកអ្នក<br>ចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស<br>ក្នុងពិធីមង្គលការកូនប្រុសស្រីរបស់យើងខ្ញុំ</p>
+    <p class="date" data-c="dateText">ថ្ងៃសៅរ៍ ទី២០ ខែកុម្ភៈ ឆ្នាំ២០២៧</p>
+  </header>
 
-      <section class="reveal parents">
-        <div>
-          <h3>មាតាបិតាកូនកំលោះ</h3>
-          <p data-c="groomParents">លោក ចាន់ វិបុល<br />លោកស្រី កែវ ស្រីពៅ</p>
-        </div>
-        <div>
-          <h3>មាតាបិតាកូនក្រមុំ</h3>
-          <p data-c="brideParents">លោក ហេង សំណាង<br />លោកស្រី លី សុភាព</p>
-        </div>
-      </section>
+  <section class="reveal parents">
+    <div><h3>មាតាបិតាកូនកំលោះ</h3><p data-c="groomParents">លោក ចាន់ វិបុល<br>លោកស្រី កែវ ស្រីពៅ</p></div>
+    <div><h3>មាតាបិតាកូនក្រមុំ</h3><p data-c="brideParents">លោក ហេង សំណាង<br>លោកស្រី លី សុភាព</p></div>
+  </section>
 
-      <section class="reveal">
-        <h2>រឿងស្នេហារបស់យើង</h2>
-        <ol class="timeline">
-          <li><b>២០២២</b>ជួបគ្នាជាលើកដំបូង</li>
-          <li><b>២០២៤</b>ចាប់ផ្ដើមស្រឡាញ់គ្នា</li>
-          <li><b>២០២៦</b>ពិធីស្ដីដណ្ដឹង</li>
-          <li><b>២០២៧</b>ថ្ងៃមង្គលការ</li>
-        </ol>
-      </section>
+  <section class="reveal">
+    <h2>រឿងស្នេហារបស់យើង</h2>
+    <ol class="timeline">
+      <li><b>២០២២</b>ជួបគ្នាជាលើកដំបូង</li>
+      <li><b>២០២៤</b>ចាប់ផ្ដើមស្រឡាញ់គ្នា</li>
+      <li><b>២០២៦</b>ពិធីស្ដីដណ្ដឹង</li>
+      <li><b>២០២៧</b>ថ្ងៃមង្គលការ</li>
+    </ol>
+  </section>
 
-      <section class="reveal">
-        <h2>រាប់ថយក្រោយ</h2>
-        <div class="countdown" id="countdown">
-          <div><b id="d">0</b><span>ថ្ងៃ</span></div>
-          <div><b id="h">0</b><span>ម៉ោង</span></div>
-          <div><b id="m">0</b><span>នាទី</span></div>
-          <div><b id="s">0</b><span>វិនាទី</span></div>
-        </div>
-        <a class="btn outline" id="calendar" target="_blank" rel="noopener"
-          >បញ្ចូលក្នុង Google Calendar</a
-        >
-      </section>
+  <section class="reveal">
+    <h2>រាប់ថយក្រោយ</h2>
+    <div class="countdown" id="countdown">
+      <div><b id="d">0</b><span>ថ្ងៃ</span></div><div><b id="h">0</b><span>ម៉ោង</span></div>
+      <div><b id="m">0</b><span>នាទី</span></div><div><b id="s">0</b><span>វិនាទី</span></div>
+    </div>
+    <a class="btn outline" id="calendar" target="_blank" rel="noopener">បញ្ចូលក្នុង Google Calendar</a>
+  </section>
 
-      <section class="reveal" id="programme">
-        <h2>កម្មវិធីមង្គលការ</h2>
-        <ol class="timeline" id="schedule"></ol>
-      </section>
+  <section class="reveal" id="programme">
+    <h2>កម្មវិធីមង្គលការ</h2>
+    <ol class="timeline" id="schedule"></ol>
+  </section>
 
-      <section class="reveal" id="place">
-        <h2>ទីតាំងប្រារព្ធពិធី</h2>
-        <p class="big" data-c="venue">គេហដ្ឋានខាងស្រី</p>
-        <p data-c="address">សូមបញ្ចូលអាសយដ្ឋាននៅទីនេះ</p>
-        <a class="btn outline" id="map" target="_blank" rel="noopener"
-          >មើលផែនទី Google Maps</a
-        >
-      </section>
+  <section class="reveal" id="place">
+    <h2>ទីតាំងប្រារព្ធពិធី</h2>
+    <p class="big" data-c="venue">គេហដ្ឋានខាងស្រី</p>
+    <p data-c="address">សូមបញ្ចូលអាសយដ្ឋាននៅទីនេះ</p>
+    <a class="btn outline" id="map" target="_blank" rel="noopener">មើលផែនទី Google Maps</a>
+  </section>
 
-      <section class="reveal">
-        <h2>ពណ៌សម្លៀកបំពាក់</h2>
-        <p>សូមអញ្ជើញស្លៀកពាក់តាមពណ៌ខាងក្រោម បើអាចធ្វើបាន</p>
-        <div class="colors">
-          <div><i style="background: #d8b46a"></i>មាស</div>
-          <div><i style="background: #e8a5ad"></i>ផ្កាឈូក</div>
-          <div><i style="background: #9caf88"></i>បៃតងខ្ចី</div>
-          <div><i style="background: #f3e9d7"></i>ក្រែម</div>
-        </div>
-      </section>
+  <section class="reveal">
+    <h2>ពណ៌សម្លៀកបំពាក់</h2>
+    <p>សូមអញ្ជើញស្លៀកពាក់តាមពណ៌ខាងក្រោម បើអាចធ្វើបាន</p>
+    <div class="colors">
+      <div><i style="background:#d8b46a"></i>មាស</div>
+      <div><i style="background:#e8a5ad"></i>ផ្កាឈូក</div>
+      <div><i style="background:#9caf88"></i>បៃតងខ្ចី</div>
+      <div><i style="background:#f3e9d7"></i>ក្រែម</div>
+    </div>
+  </section>
 
-      <section class="reveal">
-        <h2>កម្រងរូបភាព</h2>
-        <div class="gallery" id="gallery"></div>
-      </section>
+  <section class="reveal">
+    <h2>កម្រងរូបភាព</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
 
-      <section class="reveal">
-        <h2>ចំណងដៃ</h2>
-        <p>
-          វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ធំធេង។ បើចង់ផ្ញើចំណងដៃ
-          សូមស្កេនខាងក្រោម។
-        </p>
-        <div class="qr" id="qr">ដាក់ QR ធនាគារ</div>
-        <p class="big" id="account">000 000 000</p>
-        <p>ឈ្មោះគណនី (គំរូ)</p>
-        <button type="button" class="btn outline" data-copy="account">
-          ចម្លងលេខគណនី
-        </button>
-      </section>
+  <section class="reveal">
+    <h2>ចំណងដៃ</h2>
+    <p>វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ធំធេង។ បើចង់ផ្ញើចំណងដៃ សូមស្កេនខាងក្រោម។</p>
+    <div class="qr" id="qr">ដាក់ QR ធនាគារ</div>
+    <p class="big" id="account">000 000 000</p>
+    <p>ឈ្មោះគណនី (គំរូ)</p>
+    <button type="button" class="btn outline" data-copy="account">ចម្លងលេខគណនី</button>
+  </section>
 
-      <section class="reveal" id="reply">
-        <h2>ឆ្លើយតប និងជូនពរ</h2>
-        <form id="rsvp">
-          <label for="name">ឈ្មោះរបស់អ្នក</label
-          ><input id="name" name="name" required maxlength="60" />
-          <fieldset class="choices">
-            <legend>តើអ្នកអាចចូលរួមបានទេ?</legend>
-            <label
-              ><input
-                type="radio"
-                name="attend"
-                value="ចូលរួមដោយរីករាយ"
-                checked
-              /><span>ចូលរួមដោយរីករាយ</span></label
-            >
-            <label
-              ><input type="radio" name="attend" value="មិនអាចចូលរួមបាន" /><span
-                >មិនអាចចូលរួមបាន</span
-              ></label
-            >
-          </fieldset>
-          <label for="count">ចំនួនភ្ញៀវ</label
-          ><input
-            id="count"
-            name="count"
-            type="number"
-            min="1"
-            max="10"
-            value="1"
-          />
-          <label for="wish">ពាក្យជូនពរ</label
-          ><textarea id="wish" name="wish" rows="3" maxlength="300"></textarea>
-          <button class="btn" type="submit">ផ្ញើ</button>
-          <p id="status" role="status"></p>
-        </form>
-        <ul id="wishes"></ul>
-      </section>
+  <section class="reveal" id="reply">
+    <h2>ឆ្លើយតប និងជូនពរ</h2>
+    <form id="rsvp">
+      <label for="name">ឈ្មោះរបស់អ្នក</label><input id="name" name="name" required maxlength="60">
+      <fieldset class="choices">
+        <legend>តើអ្នកអាចចូលរួមបានទេ?</legend>
+        <label><input type="radio" name="attend" value="ចូលរួមដោយរីករាយ" checked><span>ចូលរួមដោយរីករាយ</span></label>
+        <label><input type="radio" name="attend" value="មិនអាចចូលរួមបាន"><span>មិនអាចចូលរួមបាន</span></label>
+      </fieldset>
+      <label for="count">ចំនួនភ្ញៀវ</label><input id="count" name="count" type="number" min="1" max="10" value="1">
+      <label for="wish">ពាក្យជូនពរ</label><textarea id="wish" name="wish" rows="3" maxlength="300"></textarea>
+      <button class="btn" type="submit">ផ្ញើ</button>
+      <p id="status" role="status"></p>
+    </form>
+    <ul id="wishes"></ul>
+  </section>
 
-      <section class="reveal">
-        <h2>សំណួរដែលសួរញឹកញាប់</h2>
-        <details>
-          <summary>គួរមកដល់ម៉ោងប៉ុន្មាន?</summary>
-          <p>សូមអញ្ជើញមកដល់មុនកម្មវិធី ១៥ នាទី។</p>
-        </details>
-        <details>
-          <summary>មានកន្លែងចតរថយន្តទេ?</summary>
-          <p>មានកន្លែងចតនៅជិតទីតាំងពិធី។ (គំរូ)</p>
-        </details>
-        <details>
-          <summary>អាចនាំកុមារមកជាមួយបានទេ?</summary>
-          <p>បាន យើងខ្ញុំរីករាយស្វាគមន៍។ (គំរូ)</p>
-        </details>
-      </section>
+  <section class="reveal">
+    <h2>សំណួរដែលសួរញឹកញាប់</h2>
+    <details><summary>គួរមកដល់ម៉ោងប៉ុន្មាន?</summary><p>សូមអញ្ជើញមកដល់មុនកម្មវិធី ១៥ នាទី។</p></details>
+    <details><summary>មានកន្លែងចតរថយន្តទេ?</summary><p>មានកន្លែងចតនៅជិតទីតាំងពិធី។ (គំរូ)</p></details>
+    <details><summary>អាចនាំកុមារមកជាមួយបានទេ?</summary><p>បាន យើងខ្ញុំរីករាយស្វាគមន៍។ (គំរូ)</p></details>
+  </section>
 
-      <section class="reveal">
-        <h2>ទំនាក់ទំនង</h2>
-        <p>ខាងកូនកំលោះ៖ <span id="tel1">0XX XXX XXX</span></p>
-        <button type="button" class="btn outline" data-copy="tel1">
-          ចម្លងលេខ
-        </button>
-        <p style="margin-top: 24px">
-          ខាងកូនក្រមុំ៖ <span id="tel2">0XX XXX XXX</span>
-        </p>
-        <button type="button" class="btn outline" data-copy="tel2">
-          ចម្លងលេខ
-        </button>
-      </section>
+  <section class="reveal">
+    <h2>ទំនាក់ទំនង</h2>
+    <p>ខាងកូនកំលោះ៖ <span id="tel1">0XX XXX XXX</span></p>
+    <button type="button" class="btn outline" data-copy="tel1">ចម្លងលេខ</button>
+    <p style="margin-top:24px">ខាងកូនក្រមុំ៖ <span id="tel2">0XX XXX XXX</span></p>
+    <button type="button" class="btn outline" data-copy="tel2">ចម្លងលេខ</button>
+  </section>
 
-      <section class="reveal thanks">
-        <h2>ថ្លែងអំណរគុណ</h2>
-        <p>
-          ក្រុមគ្រួសារយើងខ្ញុំ សូមគោរពថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅ ចំពោះ ឯកឧត្ដម
-          លោកជំទាវ អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា
-          ដែលបានអញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ព្រមទាំងប្រសិទ្ធពរជ័យ។
-        </p>
-        <p>សូមមេត្តាអភ័យទោស ដែលពុំបានជូនលិខិតអញ្ជើញដោយផ្ទាល់ដល់គេហដ្ឋាន។</p>
-      </section>
+  <section class="reveal thanks">
+    <h2>ថ្លែងអំណរគុណ</h2>
+    <p>ក្រុមគ្រួសារយើងខ្ញុំ សូមគោរពថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅ ចំពោះ ឯកឧត្ដម លោកជំទាវ អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា ដែលបានអញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ព្រមទាំងប្រសិទ្ធពរជ័យ។</p>
+    <p>សូមមេត្តាអភ័យទោស ដែលពុំបានជូនលិខិតអញ្ជើញដោយផ្ទាល់ដល់គេហដ្ឋាន។</p>
+  </section>
 
-      <footer><p class="script">សូមអរគុណ</p></footer>
-    </main>
+  <footer><p class="script">សូមអរគុណ</p></footer>
+</main>
 
-    <nav id="menu">
-      <button
-        type="button"
-        id="menu-toggle"
-        aria-label="ម៉ឺនុយ"
-        aria-expanded="false"
-      >
-        ☰
-      </button>
-      <button data-go="top">ទំព័រដើម</button
-      ><button data-go="programme">កម្មវិធី</button>
-      <button data-go="place">ទីតាំង</button
-      ><button data-go="reply">ឆ្លើយតប</button>
-    </nav>
+<nav id="menu">
+  <button type="button" id="menu-toggle" aria-label="ម៉ឺនុយ" aria-expanded="false">☰</button>
+  <button data-go="top">ទំព័រដើម</button><button data-go="programme">កម្មវិធី</button>
+  <button data-go="place">ទីតាំង</button><button data-go="reply">ឆ្លើយតប</button>
+</nav>
 
-    <dialog id="viewer">
-      <div></div>
-      <button class="btn">បិទ</button>
-    </dialog>
-    <script src="script.js"></script>
-  </body>
+<dialog id="viewer"><div></div><button class="btn">បិទ</button></dialog>
+<script src="script.js"></script>
+</body>
 </html>
