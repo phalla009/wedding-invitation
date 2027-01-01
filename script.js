@@ -18,7 +18,7 @@ const CONFIG = {
   photos: ["", "", "", ""],   // e.g. "images/photo1.jpg"
   qrImage: "",                // e.g. "images/qr.png"
   music: "",                  // e.g. "music/song.mp3" (empty = built-in chime)
-  rsvpUrl: ""                 // form endpoint, e.g. from Formspree (empty = preview only)
+  rsvpUrl: "https://script.google.com/macros/s/AKfycbzhSSnuUYMnlpX7ZlPLqIlu9n7aA2YGCVnmctw6XvW0QZQ-tDExbUTRY4-cJ2hym9g/exec" // form endpoint, e.g. from Formspree (empty = preview only)
 };
 // ==========================================
 
@@ -206,11 +206,12 @@ showWishes();
 $("rsvp").onsubmit = async e => {
   e.preventDefault();
   const form = e.target, data = new FormData(form);
+  data.append("guest", to || "");
   const entry = { name: data.get("name"), wish: data.get("wish") || data.get("attend") };
   if (CONFIG.rsvpUrl) {
     $("status").textContent = "កំពុងផ្ញើ…";
     try {
-      const res = await fetch(CONFIG.rsvpUrl, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const res = await fetch(CONFIG.rsvpUrl, { method: "POST", body: new URLSearchParams(data), headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error();
       $("status").textContent = "សូមអរគុណ! ការឆ្លើយតបត្រូវបានផ្ញើហើយ។";
     } catch {
