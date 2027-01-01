@@ -1,10 +1,10 @@
 // ===== Edit your wedding details here =====
 const CONFIG = {
-  groom: "សុខា",
-  bride: "ស្រីនាង",
-  groomParents: "លោក ចាន់ វិបុល\nលោកស្រី កែវ ស្រីពៅ",
-  brideParents: "លោក ហេង សំណាង\nលោកស្រី លី សុភាព",
-  date: "2027-02-20T07:00:00+07:00",   // +07:00 = Bangkok / Phnom Penh time
+  groom: "ផល្លា",
+  bride: "ពុទ្រា",
+  groomParents: "លោក XXX XXXXX\nលោកស្រី XXX XXXXX",
+  brideParents: "លោក XXX XXXXX\nលោកស្រី XXX XXXXX",
+  date: "2027-02-20T07:00:00+07:00", // +07:00 = Bangkok / Phnom Penh time
   dateText: "ថ្ងៃសៅរ៍ ទី២០ ខែកុម្ភៈ ឆ្នាំ២០២៧",
   venue: "គេហដ្ឋានខាងស្រី",
   address: "សូមបញ្ចូលអាសយដ្ឋាននៅទីនេះ",
@@ -13,17 +13,21 @@ const CONFIG = {
     ["០៨:៣០ ព្រឹក", "ពិធីកាត់សក់"],
     ["១០:០០ ព្រឹក", "ពិធីសំពះផ្ទឹម ចងដៃ"],
     ["១១:៣០ ព្រឹក", "ពិសាភោជនាហារថ្ងៃត្រង់"],
-    ["០៥:០០ ល្ងាច", "ពិធីជប់លៀង"]
+    ["០៥:០០ ល្ងាច", "ពិធីជប់លៀង"],
   ],
-  photos: ["", "", "", ""],   // e.g. "images/photo1.jpg"
-  qrImage: "",                // e.g. "images/qr.png"
-  music: "",                  // e.g. "music/song.mp3" (empty = built-in chime)
-  rsvpUrl: "https://script.google.com/macros/s/AKfycbzhSSnuUYMnlpX7ZlPLqIlu9n7aA2YGCVnmctw6XvW0QZQ-tDExbUTRY4-cJ2hym9g/exec" // form endpoint, e.g. from Formspree (empty = preview only)
+  photos: ["", "", "", ""], // e.g. "images/photo1.jpg"
+  qrImage: "images/qr.png",
+  mapImage: "images/map.svg", // e.g. "images/map.jpg"
+  music: "music/song.mp3", // e.g. "music/song.mp3" (empty = built-in chime)
+  rsvpUrl:
+    "https://script.google.com/macros/s/AKfycbzhSSnuUYMnlpX7ZlPLqIlu9n7aA2YGCVnmctw6XvW0QZQ-tDExbUTRY4-cJ2hym9g/exec", // form endpoint, e.g. from Formspree (empty = preview only)
 };
 // ==========================================
 
-const $ = id => document.getElementById(id);
-document.querySelectorAll("[data-c]").forEach(el => el.textContent = CONFIG[el.dataset.c]);
+const $ = (id) => document.getElementById(id);
+document
+  .querySelectorAll("[data-c]")
+  .forEach((el) => (el.textContent = CONFIG[el.dataset.c]));
 document.title = `មង្គលការ ${CONFIG.groom} & ${CONFIG.bride}`;
 
 // Personal link: index.html?to=Name
@@ -32,31 +36,37 @@ if (to) $("guest").textContent = to;
 
 // Programme icons, in the same order as CONFIG.schedule
 const ICONS = [
-  '<path d="M3 14h18M5 14a7 5 0 0 0 14 0M12 19v2M8 21h8"/><circle cx="8" cy="11" r="2.5"/><circle cx="16" cy="11" r="2.5"/><circle cx="12" cy="7" r="2.5"/>',  // offering tray
-  '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/>',  // scissors
-  '<ellipse cx="12" cy="10" rx="8" ry="5"/><ellipse cx="12" cy="10" rx="8" ry="2"/><path d="M12 15l-3 6M12 15l3 6"/>',  // blessing thread
-  '<path d="M3 12h18a9 8 0 0 1-18 0ZM9 8q-2-2 0-5M15 8q-2-2 0-5"/>',  // rice bowl
-  '<path d="M3 4h7l-1 6a2.5 2.5 0 0 1-5 0ZM6.5 13v7M4 20h5M14 4h7l-1 6a2.5 2.5 0 0 1-5 0ZM17.5 13v7M15 20h5"/>'  // glasses
+  '<path d="M3 14h18M5 14a7 5 0 0 0 14 0M12 19v2M8 21h8"/><circle cx="8" cy="11" r="2.5"/><circle cx="16" cy="11" r="2.5"/><circle cx="12" cy="7" r="2.5"/>', // offering tray
+  '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/>', // scissors
+  '<ellipse cx="12" cy="10" rx="8" ry="5"/><ellipse cx="12" cy="10" rx="8" ry="2"/><path d="M12 15l-3 6M12 15l3 6"/>', // blessing thread
+  '<path d="M3 12h18a9 8 0 0 1-18 0ZM9 8q-2-2 0-5M15 8q-2-2 0-5"/>', // rice bowl
+  '<path d="M3 4h7l-1 6a2.5 2.5 0 0 1-5 0ZM6.5 13v7M4 20h5M14 4h7l-1 6a2.5 2.5 0 0 1-5 0ZM17.5 13v7M15 20h5"/>', // glasses
 ];
 
 // Schedule
 CONFIG.schedule.forEach(([time, what]) => {
-  const li = document.createElement("li"), b = document.createElement("b");
+  const li = document.createElement("li"),
+    b = document.createElement("b");
   b.textContent = time;
   li.append(b, what);
-  li.insertAdjacentHTML("afterbegin", `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[$("schedule").children.length] || ICONS[0]}</svg>`);
+  li.insertAdjacentHTML(
+    "afterbegin",
+    `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[$("schedule").children.length] || ICONS[0]}</svg>`,
+  );
   $("schedule").append(li);
 });
 
 // Map and calendar links
 const enc = encodeURIComponent;
-$("map").href = `https://www.google.com/maps/search/?api=1&query=${enc(CONFIG.venue + " " + CONFIG.address)}`;
+$("map").href =
+  `https://www.google.com/maps/search/?api=1&query=${enc(CONFIG.venue + " " + CONFIG.address)}`;
 const start = new Date(CONFIG.date);
-const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
-$("calendar").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc("មង្គលការ " + CONFIG.groom + " & " + CONFIG.bride)}&dates=${stamp(start)}/${stamp(new Date(+start + 4 * 36e5))}&location=${enc(CONFIG.venue)}`;
+const stamp = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+$("calendar").href =
+  `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc("មង្គលការ " + CONFIG.groom + " & " + CONFIG.bride)}&dates=${stamp(start)}/${stamp(new Date(+start + 4 * 36e5))}&location=${enc(CONFIG.venue)}`;
 
 // Countdown
-const khmer = n => String(n).replace(/\d/g, x => "០១២៣៤៥៦៧៨៩"[x]);
+const khmer = (n) => String(n).replace(/\d/g, (x) => "០១២៣៤៥៦៧៨៩"[x]);
 function tick() {
   const left = Math.max(0, start - Date.now()) / 1000;
   $("d").textContent = khmer(Math.floor(left / 86400));
@@ -68,11 +78,18 @@ tick();
 setInterval(tick, 1000);
 
 // Music
-const audio = CONFIG.music ? Object.assign(new Audio(CONFIG.music), { loop: true }) : null;
-let ctx, timer, note = 0, playing = false;
+const audio = CONFIG.music
+  ? Object.assign(new Audio(CONFIG.music), { loop: true })
+  : null;
+let ctx,
+  timer,
+  note = 0,
+  playing = false;
 function chime() {
   const freq = [523, 659, 784, 1047, 784, 659, 587, 698][note++ % 8];
-  const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime;
+  const osc = ctx.createOscillator(),
+    gain = ctx.createGain(),
+    t = ctx.currentTime;
   osc.frequency.value = freq;
   gain.gain.setValueAtTime(0.06, t);
   gain.gain.exponentialRampToValueAtTime(0.001, t + 1.4);
@@ -83,7 +100,8 @@ function chime() {
 function setMusic(on) {
   playing = on;
   $("music").setAttribute("aria-pressed", on);
-  if (audio) return on ? audio.play().catch(() => setMusic(false)) : audio.pause();
+  if (audio)
+    return on ? audio.play().catch(() => setMusic(false)) : audio.pause();
   clearInterval(timer);
   if (on) {
     ctx ||= new AudioContext();
@@ -101,27 +119,41 @@ $("open").onclick = () => {
   setMusic(true);
 };
 // Tap during the opening animation to skip it
-$("cover").onclick = e => {
-  if (e.target !== $("open") && $("cover").classList.contains("open")) $("cover").classList.add("done");
+$("cover").onclick = (e) => {
+  if (e.target !== $("open") && $("cover").classList.contains("open"))
+    $("cover").classList.add("done");
 };
 
 // Reveal items one by one, once the opening animation has finished
-const items = [...document.querySelectorAll(".reveal > :not(ol), .reveal ol > li")];
+const items = [
+  ...document.querySelectorAll(".reveal > :not(ol), .reveal ol > li"),
+];
 let revealing = false;
 function startReveal() {
   if (revealing) return;
   revealing = true;
-  const io = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => {
-    e.target.style.transitionDelay = i * 0.3 + "s";
-    e.target.classList.add("in");
-    io.unobserve(e.target);
-  }), { threshold: 0.2, rootMargin: "0px 0px -50px 0px" });
-  items.forEach(el => io.observe(el));
+  const io = new IntersectionObserver(
+    (list) =>
+      list
+        .filter((e) => e.isIntersecting)
+        .forEach((e, i) => {
+          e.target.style.transitionDelay = i * 0.3 + "s";
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }),
+    { threshold: 0.2, rootMargin: "0px 0px -50px 0px" },
+  );
+  items.forEach((el) => io.observe(el));
 }
-if ("IntersectionObserver" in window) items.forEach(el => el.classList.add("wait"));
+if ("IntersectionObserver" in window)
+  items.forEach((el) => el.classList.add("wait"));
 const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
-$("open").addEventListener("click", () => setTimeout(startReveal, quiet ? 0 : 3400));
-$("cover").addEventListener("click", () => { if ($("cover").classList.contains("done")) startReveal(); });
+$("open").addEventListener("click", () =>
+  setTimeout(startReveal, quiet ? 0 : 3400),
+);
+$("cover").addEventListener("click", () => {
+  if ($("cover").classList.contains("done")) startReveal();
+});
 
 // Floating golden lights
 for (let i = 0; i < 24; i++) {
@@ -146,7 +178,7 @@ CONFIG.photos.forEach((src, i) => {
   b.className = "photo";
   b.setAttribute("aria-label", `រូបភាព ${i + 1}`);
   if (src) b.style.backgroundImage = `url("${src}")`;
-  else b.textContent = `រូបភាពទី ${"១២៣៤៥៦៧៨៩"[i] || i + 1}`;
+  else b.textContent = "គេការចោលហើយ អត់មានរូបដាក់ទេ";
   b.onclick = () => {
     $("viewer").firstElementChild.style.cssText = src
       ? `background-image:url("${src}")`
@@ -156,49 +188,80 @@ CONFIG.photos.forEach((src, i) => {
   $("gallery").append(b);
 });
 $("viewer").querySelector("button").onclick = () => $("viewer").close();
-const gallery = $("gallery"), shots = [...gallery.children];
+const gallery = $("gallery"),
+  shots = [...gallery.children];
 const dots = document.createElement("div");
 dots.className = "dots";
 dots.append(...shots.map(() => document.createElement("i")));
 gallery.after(dots);
-let current = 0, held = 0, seen = false;
+let current = 0,
+  held = 0,
+  seen = false;
 function mark() {
   const mid = gallery.scrollLeft + gallery.clientWidth / 2;
-  const far = el => Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid);
-  current = shots.reduce((best, el, i) => far(el) < far(shots[best]) ? i : best, 0);
+  const far = (el) => Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid);
+  current = shots.reduce(
+    (best, el, i) => (far(el) < far(shots[best]) ? i : best),
+    0,
+  );
   shots.forEach((el, i) => el.classList.toggle("on", i === current));
-  [...dots.children].forEach((el, i) => el.classList.toggle("on", i === current));
+  [...dots.children].forEach((el, i) =>
+    el.classList.toggle("on", i === current),
+  );
 }
 function go(i) {
   const el = shots[(i + shots.length) % shots.length];
-  gallery.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - gallery.clientWidth / 2, behavior: "smooth" });
+  gallery.scrollTo({
+    left: el.offsetLeft + el.offsetWidth / 2 - gallery.clientWidth / 2,
+    behavior: "smooth",
+  });
 }
-const hold = () => held = Date.now() + 6000;
+const hold = () => (held = Date.now() + 6000);
 gallery.addEventListener("scroll", mark, { passive: true });
 gallery.addEventListener("pointerdown", hold);
 gallery.addEventListener("touchmove", hold, { passive: true });
 mark();
-if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => seen = e.isIntersecting, { threshold: 0.5 }).observe(gallery);
+if ("IntersectionObserver" in window)
+  new IntersectionObserver(([e]) => (seen = e.isIntersecting), {
+    threshold: 0.5,
+  }).observe(gallery);
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-  setInterval(() => { if (seen && !$("viewer").open && Date.now() > held) go(current + 1); }, 3000);
+  setInterval(() => {
+    if (seen && !$("viewer").open && Date.now() > held) go(current + 1);
+  }, 3000);
 
 if (CONFIG.qrImage) {
   $("qr").textContent = "";
   $("qr").style.backgroundImage = `url("${CONFIG.qrImage}")`;
 }
 
+// Map photo
+if (CONFIG.mapImage) {
+  const img = document.createElement("img");
+  img.src = CONFIG.mapImage;
+  img.alt = "ផែនទីទីតាំងពិធី";
+  $("mapPhoto").replaceChildren(img);
+}
+
 // RSVP
 // Remove replies saved on this device by earlier versions
-try { localStorage.removeItem("wishes"); } catch {}
+try {
+  localStorage.removeItem("wishes");
+} catch {}
 
-$("rsvp").onsubmit = async e => {
+$("rsvp").onsubmit = async (e) => {
   e.preventDefault();
-  const form = e.target, data = new FormData(form);
+  const form = e.target,
+    data = new FormData(form);
   data.append("guest", to || "");
   if (CONFIG.rsvpUrl) {
     $("status").textContent = "កំពុងផ្ញើ…";
     try {
-      const res = await fetch(CONFIG.rsvpUrl, { method: "POST", body: new URLSearchParams(data), headers: { Accept: "application/json" } });
+      const res = await fetch(CONFIG.rsvpUrl, {
+        method: "POST",
+        body: new URLSearchParams(data),
+        headers: { Accept: "application/json" },
+      });
       if (!res.ok) throw new Error();
       $("status").textContent = "សូមអរគុណ! ការឆ្លើយតបត្រូវបានផ្ញើហើយ។";
     } catch {
@@ -213,33 +276,52 @@ $("rsvp").onsubmit = async e => {
 
 // Keep a half-filled form if the preview reloads
 const fields = ["name", "attend", "count", "wish"];
-const restore = d => fields.forEach(f => { if (d?.[f] != null) $("rsvp").elements[f].value = d[f]; });
-window.claude?.hot?.snapshot(() => Object.fromEntries(fields.map(f => [f, $("rsvp").elements[f].value])));
-window.claude?.hot?.ready ? window.claude.hot.ready(restore) : restore(window.claude?.hot?.data);
+const restore = (d) =>
+  fields.forEach((f) => {
+    if (d?.[f] != null) $("rsvp").elements[f].value = d[f];
+  });
+window.claude?.hot?.snapshot(() =>
+  Object.fromEntries(fields.map((f) => [f, $("rsvp").elements[f].value])),
+);
+window.claude?.hot?.ready
+  ? window.claude.hot.ready(restore)
+  : restore(window.claude?.hot?.data);
 
 // Bottom menu
-document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => $(b.dataset.go).scrollIntoView({ behavior: "smooth" }));
+document
+  .querySelectorAll("[data-go]")
+  .forEach(
+    (b) =>
+      (b.onclick = () =>
+        $(b.dataset.go).scrollIntoView({ behavior: "smooth" })),
+  );
 
 // Copy buttons
-document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
-  const label = b.textContent;
-  try {
-    await navigator.clipboard.writeText($(b.dataset.copy).textContent);
-    b.textContent = "បានចម្លង ✓";
-  } catch {
-    b.textContent = "សូមចម្លងដោយដៃ";
-  }
-  setTimeout(() => b.textContent = label, 2000);
-});
+document.querySelectorAll("[data-copy]").forEach(
+  (b) =>
+    (b.onclick = async () => {
+      const label = b.textContent;
+      try {
+        await navigator.clipboard.writeText($(b.dataset.copy).textContent);
+        b.textContent = "បានចម្លង ✓";
+      } catch {
+        b.textContent = "សូមចម្លងដោយដៃ";
+      }
+      setTimeout(() => (b.textContent = label), 2000);
+    }),
+);
 
 // Round pop-up menu
-const menuOpen = on => {
+const menuOpen = (on) => {
   $("menu").classList.toggle("show", on);
   $("menu-toggle").setAttribute("aria-expanded", on);
   $("menu-toggle").textContent = on ? "✕" : "☰";
 };
-$("menu-toggle").onclick = () => menuOpen(!$("menu").classList.contains("show"));
-document.addEventListener("click", e => { if (!e.target.closest("#menu-toggle")) menuOpen(false); });
+$("menu-toggle").onclick = () =>
+  menuOpen(!$("menu").classList.contains("show"));
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#menu-toggle")) menuOpen(false);
+});
 
 // Butterflies
 for (let i = 0; i < 6; i++) {
