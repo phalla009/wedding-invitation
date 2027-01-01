@@ -33,7 +33,7 @@ const CONFIG = {
   mapImage: "images/map.svg", // e.g. "images/map.jpg"
   music: "music/song.mp3", // e.g. "music/song.mp3" (empty = built-in chime)
   rsvpUrl:
-    "", // form endpoint, e.g. from Formspree (empty = preview only)
+    "https://script.google.com/macros/s/AKfycbzhSSnuUYMnlpX7ZlPLqIlu9n7aA2YGCVnmctw6XvW0QZQ-tDExbUTRY4-cJ2hym9g/exec", // form endpoint, e.g. from Formspree (empty = preview only)
 };
 // ==========================================
 
