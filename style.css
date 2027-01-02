@@ -2147,3 +2147,8 @@ body.covered {
 body.covered main {
   visibility: hidden;
 }
+
+/* keep the menu above the iPhone home bar */
+#menu {
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 6px));
+}
